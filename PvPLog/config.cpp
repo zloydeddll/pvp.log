@@ -15,7 +15,7 @@ class CfgMods
 	class PvPLog
 	{
 		dir = "PvPLog";
-		name = "PvPLog";
+		name = "PvP Log";
 		credits = "";
 		author = "ZloyDed.dll";
 		authorID = "0";

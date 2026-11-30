@@ -25,7 +25,7 @@ PvPLog — серверный мод, клиенты его не загружа�
 
 1. Steam → Библиотека → Инструменты → **DayZ Tools** → **Publisher**.
 2. Заполните поля:
-   - **Title**: `PvPLog — PvP hits & kills logger (VPP)`;
+   - **Title**: `PvP Log — PvP hits & kills logger (VPP)`;
    - **Description**: см. шаблон ниже;
    - **Preview image**: `workshop\preview.jpg`;
    - **Content folder** (папка с содержимым): `C:\DayZMods\Upload\@PvPLog`;
@@ -75,7 +75,7 @@ PvPLog — серверный мод, клиенты его не загружа�
 ## Подробное описание (Steam BBCode)
 
 ```
-[h1]PvPLog — логи PvP для сервера[/h1]
+[h1]PvP Log — логи PvP для сервера[/h1]
 
 Серверный мод: пишет каждое PvP-попадание и убийство.
 
