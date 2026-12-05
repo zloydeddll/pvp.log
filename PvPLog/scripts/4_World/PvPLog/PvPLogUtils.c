@@ -130,6 +130,14 @@ class PvPLogUtils
 		return "Bot (" + player.GetType() + ")";
 	}
 
+	// a real player (now or before the disconnect), not a bot / AI / spawned dummy
+	static bool IsPerson(PlayerBase player)
+	{
+		if (!player)
+			return false;
+		return IdOf(player) != "";
+	}
+
 	static string IdOf(PlayerBase player)
 	{
 		if (!player)

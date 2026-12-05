@@ -83,6 +83,9 @@ class PvPLog
 		PvPLogAttacker attacker = PvPLogUtils.ResolveAttacker(source, damageType);
 		if (!attacker || attacker.m_Player == victim)
 			return;
+		// person vs person only: bots / AI on either side are not logged
+		if (!PvPLogUtils.IsPerson(victim) || !PvPLogUtils.IsPerson(attacker.m_Player))
+			return;
 
 		PvPLogHitInfo hit = new PvPLogHitInfo();
 		hit.m_Attacker = attacker.m_Player;
@@ -157,6 +160,8 @@ class PvPLog
 	{
 		if (!victim || victim.m_PvPLog_DeathHandled || !m_Settings.LogKills)
 			return;
+		if (!PvPLogUtils.IsPerson(victim))
+			return;                          // a bot died: not a PvP kill
 
 		PvPLogPendingKill kill = new PvPLogPendingKill();
 		kill.m_Victim = victim;
@@ -166,6 +171,11 @@ class PvPLog
 		kill.m_Time = GetGame().GetTime();
 
 		PvPLogAttacker attacker = PvPLogUtils.ResolveAttacker(EntityAI.Cast(killerObject), -1);
+		if (attacker && attacker.m_Player != victim && !PvPLogUtils.IsPerson(attacker.m_Player))
+		{
+			victim.m_PvPLog_DeathHandled = true;
+			return;                          // killed by a bot: not a PvP kill
+		}
 		if (attacker && attacker.m_Player != victim)
 		{
 			kill.m_Killer = attacker.m_Player;
