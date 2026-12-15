@@ -95,3 +95,12 @@ PvPLog/
   scripts/4_World/PvPLog/   хуки PlayerBase (EEHitBy / EEKilled), логгер, интеграция с VPP
   scripts/5_Mission/PvPLog/ запуск при старте сервера
 ```
+
+## Команда проекта
+
+<img src=".github/alex-avatar.png" width="56" alt="Аватар Alex: синий робот" align="left">
+
+**[ZloyDed.dll](https://github.com/zloydeddll)** — владелец проекта.  
+**Alex** — ИИ-помощник OpenAI.
+
+<br clear="all">
